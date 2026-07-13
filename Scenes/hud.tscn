@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://p8lscf1t23sd"]
+
+[ext_resource type="Script" uid="uid://di61kupi82xv2" path="res://Scripts/hud.gd" id="1_fccik"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1051124202]
+script = ExtResource("1_fccik")
+
+[node name="Control" type="Control" parent="." unique_id=1770293833]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MenuBar" type="VBoxContainer" parent="Control" unique_id=1601043072]
+layout_mode = 1
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_constants/separation = 0
+
+[node name="Exit" type="Button" parent="Control/MenuBar" unique_id=1216629758]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+text = "Exit"
+
+[node name="Settings" type="Button" parent="Control/MenuBar" unique_id=682630022]
+layout_mode = 2
+text = "Settings"
+
+[connection signal="pressed" from="Control/MenuBar/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Control/MenuBar/Settings" to="." method="_on_settings_pressed"]
